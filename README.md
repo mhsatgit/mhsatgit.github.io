@@ -41,7 +41,7 @@ The Pages workflow is scheduled hourly and also runs on pushes to `main` or on m
 |----------|----------|----------|
 | projects | skills   | journey  |
 | coding   | lab      | contact  |
-| assets   | _astro   |          |
+| assets   | _astro   | mhsatigt |
 
 ```bash
 npm run refresh:coding  # Refresh the profile locally before building
