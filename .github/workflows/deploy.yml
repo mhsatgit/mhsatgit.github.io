@@ -29,8 +29,24 @@ jobs:
           node-version-file: '.nvmrc'
           cache: 'npm'
 
+      - name: Restore installed npm dependencies
+        id: node-modules-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: portfolio-node-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.nvmrc', '.npmrc', 'package.json', 'package-lock.json') }}
+
       - name: Install dependencies
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
         run: npm ci
+
+      - name: Cache installed npm dependencies
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: node_modules
+          key: ${{ steps.node-modules-cache.outputs.cache-primary-key }}
+
       - name: Restore last successful LeetCode sync
         uses: actions/cache/restore@v4
         with:
